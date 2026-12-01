@@ -1,5 +1,6 @@
 "use client";
 
+import { IMAGES } from "@/constants/images";
 import { useState } from "react";
 
 const categories = {
@@ -21,7 +22,7 @@ const fieldClass =
   "h-12 w-full rounded-control border border-line bg-surface px-3 text-base font-normal text-ink";
 
 export default function RentalHero({
-  imageSrc = "/Sunlit-Jaipur.png",
+  imageSrc = IMAGES.HOME.HERO_RIGHT_SIDE,
   imageAlt = "Sunlit modern home surrounded by greenery",
   searchAction = "/rentals",
 }: RentalHeroProps) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { IMAGES } from "@/constants/images";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -94,6 +95,7 @@ export default function RentalHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
   const navId = useId();
 
   function closeAll() {
@@ -114,14 +116,30 @@ export default function RentalHeader() {
     document.addEventListener("pointerdown", handlePointerDown);
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, []);
+useEffect(() => {
+  const handleScroll = () => {
+    setIsScrolled(window.scrollY > 10);
+  };
 
+  handleScroll();
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, []);
   const linkClass =
     "block rounded-control px-3 py-2.5 text-sm text-ink hover:bg-canvas hover:text-teal";
 
   return (
     <header
       ref={headerRef}
-      className="relative z-40 border-b border-line bg-canvas text-ink"
+      className={`sticky top-0 z-50 w-full bg-canvas text-ink transition-all duration-300 ${
+  isScrolled
+    ? "border-b border-line shadow-sm"
+    : "border-b border-transparent shadow-none"
+}`}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) closeAll();
       }}
@@ -146,7 +164,7 @@ export default function RentalHeader() {
   className="flex w-[150px] shrink-0 items-center sm:w-[180px] lg:w-[205px] xl:w-[215px]"
 >
   <img
-    src="/RentalNeed-Logo.png"
+    src={IMAGES.LOGO.MAIN}
     alt="RentalNeed Logo"
     className="block h-auto w-full object-contain"
   />

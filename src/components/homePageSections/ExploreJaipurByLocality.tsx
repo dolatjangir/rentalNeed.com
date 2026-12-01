@@ -1,5 +1,6 @@
 "use client";
 
+import { IMAGES } from "@/constants/images";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -8,17 +9,17 @@ const localities = [
   {
     name: "Malviya Nagar",
     description: "Shopping & cafés",
-    image: "/malviya-nagar.jpg",
+    image: IMAGES.EXPLORE_JAIPUR_BY_LOCALITY.MALVIYA_NAGAR,
   },
   {
     name: "Jagatpura",
     description: "Apartments & campuses",
-    image: "/jagatpura.jpg",
+    image: IMAGES.EXPLORE_JAIPUR_BY_LOCALITY.JAGATPURA,
   },
   {
     name: "Mansarovar",
     description: "Markets & metro",
-    image: "/mansarovar.jpg",
+    image: IMAGES.EXPLORE_JAIPUR_BY_LOCALITY.MANSAROVAR,
   },
 ] as const;
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { IMAGES } from "@/constants/images";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -23,7 +24,7 @@ const sampleRentals: readonly FeaturedRental[] = [
     title: "2 BHK apartment",
     locality: "Mansarovar",
     monthlyRent: 18000,
-    image: "/Golden-hour.png",
+    image: IMAGES.FEATURED_RENTALS.MANSAROVAR_APARTMENT,
     href: "/rentals?type=Apartment&locality=Mansarovar",
   },
   {
@@ -31,7 +32,7 @@ const sampleRentals: readonly FeaturedRental[] = [
     title: "Independent villa",
     locality: "Vaishali Nagar",
     monthlyRent: 35000,
-    image: "/indipendent-Villa.png",
+    image: IMAGES.FEATURED_RENTALS.VAISHALI_VILLA,
     href: "/rentals?type=Villa&locality=Vaishali+Nagar",
   },
   {
@@ -39,7 +40,7 @@ const sampleRentals: readonly FeaturedRental[] = [
     title: "Furnished office",
     locality: "C-Scheme",
     monthlyRent: 28000,
-    image: "/furnished-office.avif",
+    image: IMAGES.FEATURED_RENTALS.C_SCHEME_OFFICE,
     href: "/rentals?type=Office+space&locality=C-Scheme",
   },
 ];

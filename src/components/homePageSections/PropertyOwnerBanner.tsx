@@ -1,3 +1,4 @@
+import { IMAGES } from "@/constants/images";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -7,7 +8,7 @@ type PropertyOwnerBannerProps = {
 };
 
 export default function PropertyOwnerBanner({
-  imageSrc = "/jaipur-villa.png",
+  imageSrc = IMAGES.PROPERTY_OWNER_BANNER.JAIPUR_VILLA,
   postHref = "/post-property",
 }: PropertyOwnerBannerProps) {
   return (

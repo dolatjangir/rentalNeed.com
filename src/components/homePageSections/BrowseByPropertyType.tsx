@@ -1,3 +1,4 @@
+import { IMAGES } from "@/constants/images";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -13,25 +14,25 @@ const propertyTypes: readonly PropertyTile[] = [
     label: "Apartments",
     type: "Apartment",
     category: "Residential",
-    image: "/apartment.avif",
+    image: IMAGES.PROPERTYTYPE.APARTMENT,
   },
   {
     label: "Independent houses",
     type: "Independent house",
     category: "Residential",
-    image: "/independent-house.jpg",
+    image: IMAGES.PROPERTYTYPE.INDEPENDENT_HOUSE,
   },
   {
     label: "Villas",
     type: "Villa",
     category: "Residential",
-    image: "/villa.avif",
+    image: IMAGES.PROPERTYTYPE.VILLA,
   },
   {
     label: "Office spaces",
     type: "Office space",
     category: "Commercial",
-    image: "/office-spaces.jpg",
+    image: IMAGES.PROPERTYTYPE.OFFICE_SPACE,
   },
 ];
 
