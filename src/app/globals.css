@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* RentalNeed — shared design tokens */
+@theme {
+  --color-canvas: #fdfaf6;
+  --color-surface: #ffffff;
+  --color-ink: #141413;
+  --color-muted: #56534f;
+  --color-line: #e4dfd8;
+  --color-teal: #003c3b;
+  --color-teal-hover: #002e2d;
+  --color-terracotta: #bf3912;
+  --color-coral: #f58a68;
+  --color-cream: #ffedd8;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+
+  --text-hero: clamp(2.75rem, 5.3vw, 5.25rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.045em;
+  --text-section: clamp(1.75rem, 3.2vw, 3rem);
+  --text-section--line-height: 1.12;
+  --text-section--letter-spacing: -0.035em;
+
+  --radius-card: 0.875rem;
+  --radius-control: 0.5rem;
+  --shadow-panel: 0 5px 22px rgb(51 36 22 / 0.10);
+  --shadow-card: 0 2px 8px rgb(51 36 22 / 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #087775;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Use on inner content wrappers so section backgrounds can span the viewport. */
+@utility page-shell {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.1vw, 2.25rem);
 }
